@@ -1,0 +1,5 @@
+{
+  "name": "Character Clash Arena",
+  "description": "An application that uses AI to generate random characters from popular media and lets you use them in exciting game modes like 5v5 battles, blind ranking challenges, and king of the hill tournaments. You can also build your own custom character with AI-powered attribute generation.",
+  "requestFramePermissions": []
+}

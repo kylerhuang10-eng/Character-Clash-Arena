@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Character Clash Arena</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.16.0",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/"
+  }
+}
+</script>
+<style>
+  body {
+    background-color: #1a2a44;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 10px 10px;
+    font-family: 'Lato', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 0.05em;
+  }
+  @keyframes slam-down {
+    0% { transform: translateY(-200%) scale(0.5); opacity: 0; }
+    60% { transform: translateY(10%) scale(1.1); opacity: 1; }
+    80% { transform: translateY(-5%) scale(1.05); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  .animate-slam-down {
+    animation: slam-down 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+  }
+
+  @keyframes fly-off {
+    0% { transform: rotate(0) scale(1) translateX(0); opacity: 1; }
+    100% { transform: rotate(45deg) scale(0) translateX(300px); opacity: 0; }
+  }
+  .animate-fly-off {
+    animation: fly-off 0.7s ease-in forwards;
+  }
+  
+  @keyframes winner-pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15) rotate(3deg); }
+    100% { transform: scale(1.1) rotate(0); }
+  }
+  .animate-winner-pop {
+     animation: winner-pop 0.5s ease-out forwards;
+     box-shadow: 0 0 30px 10px rgba(250, 204, 21, 0.7);
+  }
+
+  @keyframes winner-selected-text {
+    0% { transform: scale(1.0); color: #facc15; text-shadow: none; }
+    50% { transform: scale(1.25); color: #ffffff; text-shadow: 0 0 15px #facc15, 0 0 25px #facc15; }
+    100% { transform: scale(1.1); color: #facc15; text-shadow: none; }
+  }
+  .animate-winner-selected-text {
+    animation: winner-selected-text 1.2s ease-in-out forwards;
+  }
+
+  @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in-up {
+      animation: fade-in-up 0.5s ease-out forwards;
+  }
+
+  /* Universe Backgrounds */
+  .bg-char-marvel {
+    background-color: #e62429; /* Marvel Red */
+    background-image:
+        radial-gradient(circle at center, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%),
+        radial-gradient(circle, #fff 10%, transparent 11%),
+        radial-gradient(circle, #fff 10%, transparent 11%);
+    background-size: 100% 100%, 8px 8px, 8px 8px;
+    background-position: center, 0 0, 4px 4px;
+  }
+
+  .bg-char-dc {
+    background-color: #044a8a; /* DC Blue */
+    background-image:
+        linear-gradient(45deg, rgba(0,0,0,0.2) 25%, transparent 25%, transparent 75%, rgba(0,0,0,0.2) 75%),
+        linear-gradient(-45deg, rgba(0,0,0,0.2) 25%, transparent 25%, transparent 75%, rgba(0,0,0,0.2) 75%);
+    background-size: 20px 20px;
+  }
+
+  .bg-char-starwars {
+    background-color: #000; /* Space Black */
+    background-image:
+        radial-gradient(white, rgba(255,255,255,0.2) 2px, transparent 40px),
+        radial-gradient(white, rgba(255,255,255,0.15) 1px, transparent 30px),
+        radial-gradient(white, rgba(255,255,255,0.1) 2px, transparent 40px),
+        radial-gradient(rgba(255,255,255,0.4), rgba(255,255,255,0.1) 2px, transparent 30px);
+    background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px;
+    background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+  }
+
+  .bg-char-anime {
+    background-color: #fdd835; /* Gold/Yellow */
+    background-image: 
+        repeating-linear-gradient(
+            -45deg, 
+            transparent, 
+            transparent 10px, 
+            rgba(0,0,0,0.1) 10px, 
+            rgba(0,0,0,0.1) 20px
+        );
+  }
+
+</style>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
